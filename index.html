@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Gift For Siddharth</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#001b12,#004b30,#00150d);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    color:white;
+}
+
+.card{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:450px;
+    padding:35px 20px;
+    text-align:center;
+    border:2px solid gold;
+    border-radius:25px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 35px rgba(255,215,0,0.4);
+}
+
+h1{
+    color:#ffd700;
+    font-size:38px;
+    text-shadow:0 0 20px orange;
+    animation:glow 2s infinite alternate;
+}
+
+h2{
+    color:#ffdf83;
+    margin:15px 0;
+}
+
+.tree{
+    font-size:85px;
+    animation:float 2s infinite ease-in-out;
+}
+
+.gift{
+    font-size:85px;
+    cursor:pointer;
+    animation:shake 1.5s infinite;
+    margin:15px;
+}
+
+button{
+    background:linear-gradient(45deg,#ff1744,#b00020);
+    color:white;
+    border:none;
+    padding:15px 30px;
+    font-size:18px;
+    border-radius:30px;
+    cursor:pointer;
+    box-shadow:0 0 15px red;
+}
+
+#message{
+    display:none;
+    margin-top:20px;
+    line-height:1.7;
+    color:#fff4c4;
+    animation:appear 1s;
+}
+
+footer{
+    margin-top:25px;
+    color:gold;
+    font-weight:bold;
+}
+
+.snow{
+    position:fixed;
+    top:-20px;
+    color:white;
+    pointer-events:none;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh);}
+}
+
+@keyframes glow{
+    to{text-shadow:0 0 35px gold;}
+}
+
+@keyframes float{
+    50%{transform:translateY(-12px);}
+}
+
+@keyframes shake{
+    25%{transform:rotate(-10deg);}
+    75%{transform:rotate(10deg);}
+}
+
+@keyframes appear{
+    from{opacity:0;transform:scale(0.5);}
+    to{opacity:1;transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="tree">🎄</div>
+
+    <h1>Merry Christmas</h1>
+
+    <h2>For Siddharth ❤️</h2>
+
+    <div class="gift" onclick="openGift()">🎁</div>
+
+    <button id="btn" onclick="openGift()">
+        Open Your Gift
+    </button>
+
+    <div id="message">
+        <h2>✨ Surprise! ✨</h2>
+
+        Merry Christmas, Siddharth!
+
+        <br><br>
+
+        May your life be filled with happiness,
+        success, friendship and endless joy.
+
+        <br><br>
+
+        Have an amazing Christmas! 🎄
+
+        <br><br>
+
+        Best wishes for a wonderful New Year! 🎉
+    </div>
+
+    <footer>With best wishes from Arif ❤️</footer>
+</div>
+
+<script>
+function openGift(){
+    document.getElementById("message").style.display="block";
+    document.getElementById("btn").style.display="none";
+}
+
+for(let i=0;i<65;i++){
+    let snow=document.createElement("div");
+    snow.className="snow";
+    snow.innerHTML="❄";
+    snow.style.left=Math.random()*100+"vw";
+    snow.style.fontSize=(Math.random()*15+10)+"px";
+    snow.style.animationDuration=(Math.random()*5+3)+"s";
+    snow.style.animationDelay=Math.random()*5+"s";
+    document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
